@@ -1,7 +1,7 @@
 {
   "id": "./",
   "name": "DDU Student Result and Course Materials",
-  "short_name": "DDU Portal",
+  "short_name": "DDU Student",
   "description": "Student results and course learning resources",
   "start_url": "./index.html",
   "scope": "./",
