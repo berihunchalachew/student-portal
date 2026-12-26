@@ -1,0 +1,4 @@
+'use strict';
+const target=document.getElementById('saved');
+async function render(){target.replaceChildren();try{const files=await window.DDUOffline.list();if(!files.length){target.textContent='No files saved on this device.';return;}for(const f of files){const row=document.createElement('p'),a=document.createElement('a'),del=document.createElement('button');a.textContent=f.name;a.href=URL.createObjectURL(f.blob);a.download=f.name;del.textContent='Remove';del.className='btn btn-sm btn-outline-danger';del.onclick=async()=>{URL.revokeObjectURL(a.href);await window.DDUOffline.remove(f.id);render();};row.append(a,' ',del);target.append(row);}}catch(e){target.textContent='Offline storage is unavailable.';}}
+document.getElementById('clear').onclick=async()=>{if(confirm('Remove all offline course files from this device?')){for(const f of await window.DDUOffline.list())await window.DDUOffline.remove(f.id);render();}};render();

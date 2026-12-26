@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>DDU | Administration</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#132f51">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css"></head>
+<body>
+<section id="login" class="signin-shell">
+  <aside class="signin-aside">
+    <div class="brand"><span class="brand-mark">DDU</span><div><strong>Dire Dawa University</strong><small>Student Result Portal</small></div></div>
+    <div class="signin-copy"><div class="line"></div><h1>Administration &amp; teaching</h1><p>Manage student identity verification and deliver course resources from one secure workspace.</p></div>
+    <footer>Dire Dawa University · Academic services</footer>
+  </aside>
+  <main class="signin-main">
+    <form id="loginForm" class="signin-card">
+      <h2 id="adminSigninTitle">Administrator sign in</h2><p id="adminSigninDescription" class="muted">Use your authorized portal credentials.</p>
+      <div id="loginMsg" aria-live="polite"></div>
+      <div id="onlineAdminFields"><div class="field"><label for="username">Username</label><input id="username" autocomplete="username" required placeholder="Enter username"></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
+      <button id="loginBtn" class="btn btn-primary wide">Sign in</button></div>
+      <p class="login-footer">This workspace is for authorized administrators and instructors.</p>
+      <section class="admin-offline-login" aria-label="Offline review access"><h3>Offline review</h3><p id="adminOfflineLoginNote" class="small muted">Enable offline review on a trusted device after signing in online.</p><button id="adminOfflineSignIn" type="button" class="btn btn-outline-primary wide" hidden>Unlock offline workspace</button><button id="adminDeleteOfflineLogin" type="button" class="link-button" hidden>Delete offline workspace</button></section>
+      <div class="pwa-actions"><button type="button" data-pwa-install class="btn btn-outline-primary wide" hidden>Install admin app</button><button type="button" data-pwa-update class="btn btn-outline-primary wide" hidden>Update admin app</button></div>
+      <p data-pwa-offline class="pwa-status" role="status" hidden>Offline. Unlock a previously prepared workspace; online authentication requires a connection.</p>
+    </form>
+  </main>
+</section>
+
+<section id="dashboard" class="workspace d-none">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">DDU</span><div><strong>Dire Dawa University</strong><small>Administration</small></div></div>
+    <div class="nav-heading">Workspace</div>
+    <nav aria-label="Administration">
+      <button class="nav-link active" data-page="verification" type="button"><span class="nav-icon" aria-hidden="true">✓</span>Verification requests</button>
+      <button class="nav-link" data-page="materials" type="button"><span class="nav-icon" aria-hidden="true">▤</span>Course materials</button>
+      <button id="adminNav" class="nav-link d-none" data-page="accounts" type="button"><span class="nav-icon" aria-hidden="true">♙</span>Administrators</button>
+    </nav>
+    <div class="sidebar-foot">Academic administration<br>DDU Student Result Portal</div>
+  </aside>
+  <main class="app-main">
+    <header class="topbar">
+      <span class="topbar-label">Academic administration</span>
+      <div class="topbar-user"><span class="avatar" id="adminAvatar">A</span><div><strong id="adminName">Administrator</strong><small id="adminRole">Admin</small></div><button id="logout" class="btn btn-outline-secondary btn-sm" type="button">Sign out</button></div>
+    </header>
+    <div class="content">
+      <div id="msg" aria-live="polite"></div>
+      <div id="adminOfflineBanner" class="alert alert-warning" role="status" hidden></div>
+      <section id="verificationPage">
+        <div class="page-head"><div><h1>Verification requests</h1><p>Review Telegram identity requests and approve eligible students.</p></div><button id="refresh" type="button" class="btn btn-outline-primary">Refresh</button></div>
+        <div class="stats">
+          <div class="stat"><span>Requests in queue</span><b id="countAll">—</b></div>
+          <div class="stat"><span>Pending</span><b id="countPending">—</b></div>
+          <div class="stat"><span>Rejected</span><b id="countRejected">—</b></div>
+        </div>
+        <section id="adminOfflineCard" class="card admin-offline-card">
+          <div class="card-head"><div><h3>Offline review &amp; sync</h3><p id="adminOfflineSummary">Keep an encrypted local copy of prepared verification requests.</p></div></div>
+          <div class="card-body">
+            <div class="admin-offline-controls">
+              <button id="adminEnableOffline" type="button" class="btn btn-outline-primary btn-sm" hidden>Enable offline review</button>
+              <button id="adminResumeOffline" type="button" class="btn btn-outline-primary btn-sm" hidden>Unlock offline queue</button>
+              <button id="adminPreparePhotos" type="button" class="btn btn-outline-primary btn-sm" hidden>Prepare pending ID cards</button>
+              <button id="adminSyncNow" type="button" class="btn btn-primary btn-sm" hidden>Sync now</button>
+              <button id="adminGoOnline" type="button" class="btn btn-primary btn-sm" hidden>Sign in online to sync</button>
+              <button id="adminClearPhotos" type="button" class="btn btn-outline-secondary btn-sm" hidden>Remove saved ID cards</button>
+              <button id="adminDeleteOffline" type="button" class="btn btn-outline-danger btn-sm" hidden>Delete offline workspace</button>
+            </div>
+            <div id="adminQueueMsg" aria-live="polite"></div>
+            <div id="adminQueueList" class="admin-queue-list"></div>
+          </div>
+        </section>
+        <div class="grid-review">
+          <section class="card">
+            <div class="card-head"><div><h3>Student requests</h3><p>Choose a request to inspect its ID card.</p></div></div>
+            <div class="toolbar"><input id="requestSearch" type="search" placeholder="Search student ID or course" aria-label="Search requests"><select id="requestStatus" aria-label="Filter status"><option value="">All statuses</option><option value="PENDING">Pending</option><option value="REJECTED">Rejected</option></select></div>
+            <div class="table-scroll"><table class="table"><thead><tr><th>Student ID</th><th>Course</th><th>Status</th><th>Action</th></tr></thead><tbody id="requests"><tr><td colspan="4" class="empty">Loading requests…</td></tr></tbody></table></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><div><h3>Identity review</h3><p>Confirm the ID card before approving.</p></div></div>
+            <div class="card-body">
+              <div id="selectedInfo">Select a request from the list.</div>
+              <div class="preview-box"><span id="photoState">ID-card preview</span><img id="photo" class="preview d-none" alt="Student identity verification photo"></div>
+              <div class="field"><label for="notes">Review notes (optional)</label><textarea id="notes" maxlength="2000" rows="3" placeholder="Enter review notes"></textarea></div>
+              <div class="review-actions"><button id="approve" class="btn btn-success" disabled type="button">Approve</button><button id="reject" class="btn btn-danger" disabled type="button">Reject</button></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="materialsPage" class="d-none">
+        <div class="page-head"><div><h1>Course materials</h1><p>Upload learning files and manage what students can download.</p></div><button id="refreshMaterials" class="btn btn-outline-primary" type="button">Refresh</button></div>
+        <div id="materialsMsg" aria-live="polite"></div>
+        <div class="material-layout">
+          <section class="card">
+            <div class="card-head"><div><h3>Publish a material</h3><p>New uploads are visible to the selected course.</p></div></div>
+            <form id="uploadForm" class="card-body">
+              <div class="field"><label for="materialCourse">Course / section</label><select id="materialCourse" required><option value="">Loading courses…</option></select></div>
+              <div class="field"><label for="materialTitle">Title</label><input id="materialTitle" maxlength="150" required placeholder="e.g. Chapter 1 – Introduction"></div>
+              <div class="field"><label for="materialCategory">Category</label><select id="materialCategory" required></select></div>
+              <div class="field"><label for="materialFile">Learning file</label><input id="materialFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.webp" required><div class="file-note">PDF, Word, PowerPoint or image · up to 10 MiB</div></div>
+              <button id="uploadBtn" class="btn btn-primary wide">Upload and publish</button>
+            </form>
+          </section>
+          <section class="card">
+            <div class="card-head"><div><h3>Manage materials</h3><p id="materialsSub">Select a course to view its uploaded files.</p></div></div>
+            <div id="adminMaterials" class="card-body material-list"><p class="muted small">No course selected.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="superPanel" class="d-none">
+        <div class="page-head"><div><h1>Administrator accounts</h1><p>Super Admin access — create and manage authorized staff accounts.</p></div><button id="refreshUsers" class="btn btn-outline-primary" type="button">Refresh</button></div>
+        <div class="stack">
+          <section class="card"><div class="card-head"><h3>Create an account</h3></div>
+            <form id="createForm" class="card-body">
+              <div class="form-grid">
+                <div class="field"><label for="newUser">Username</label><input id="newUser" required minlength="3" maxlength="30" autocomplete="off"></div>
+                <div class="field"><label for="newUserPw">Password (10+ characters)</label><input id="newUserPw" required minlength="10" type="password" autocomplete="new-password"></div>
+                <div class="field"><label for="newRole">Role</label><select id="newRole"><option value="ADMIN">Administrator / instructor</option><option value="SUPER_ADMIN">Super Administrator</option></select></div>
+              </div>
+              <div class="form-footer"><button id="createAdmin" class="btn btn-primary">Create account</button></div>
+            </form>
+          </section>
+          <section class="card"><div class="card-head"><h3>Existing accounts</h3></div><div id="users" class="card-body user-list"><p class="muted">Open this page to load accounts.</p></div></section>
+        </div>
+      </section>
+    </div>
+    <footer class="footer">Dire Dawa University · Student Result Portal
+      <div class="pwa-actions"><button type="button" data-pwa-install class="btn btn-outline-primary btn-sm" hidden>Install admin app</button><button type="button" data-pwa-update class="btn btn-outline-primary btn-sm" hidden>Update admin app</button></div>
+      <p data-pwa-offline class="pwa-status" role="status" hidden>Offline. Prepared verification decisions can be queued. Other administrative changes require internet.</p>
+    </footer>
+  </main>
+</section>
+
+<dialog id="dduInstallDialog" class="ddu-install-dialog" aria-labelledby="dduInstallTitle" aria-describedby="dduInstallDescription">
+  <div class="ddu-install-header">
+    <img src="icons/icon-192.png" alt="" width="64" height="64">
+    <div><h2 id="dduInstallTitle">Install DDU Admin</h2><p>Dire Dawa University</p></div>
+    <button class="ddu-install-close" type="button" data-install-dismiss aria-label="Close installation offer">×</button>
+  </div>
+  <div class="ddu-install-body">
+    <p id="dduInstallDescription">Open the administration workspace from your home screen. Prepare ID cards online, then queue verification decisions offline and sync after reconnecting.</p>
+    <div class="ddu-install-details" data-install-details hidden><ol data-install-instructions></ol></div>
+    <div class="ddu-install-buttons">
+      <button class="btn btn-primary" type="button" data-install-primary hidden>Install app</button>
+      <button class="btn btn-outline-secondary" type="button" data-install-dismiss autofocus>Continue in browser</button>
+    </div>
+    <p class="ddu-install-note" data-install-note></p>
+  </div>
+</dialog>
+<dialog id="adminVaultDialog" class="ddu-install-dialog" aria-labelledby="adminVaultTitle" aria-describedby="adminVaultDescription">
+  <div class="ddu-install-header"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2 id="adminVaultTitle">Offline review</h2><p>DDU Admin</p></div><button id="adminVaultClose" type="button" class="ddu-install-close" aria-label="Close">×</button></div>
+  <form id="adminVaultForm" class="ddu-install-body">
+    <p id="adminVaultDescription"></p><div id="adminVaultAlert" aria-live="polite"></div>
+    <div class="field"><label for="adminVaultPass">Offline passphrase</label><input id="adminVaultPass" type="password" maxlength="128" required autocomplete="off" spellcheck="false"></div>
+    <div id="adminVaultConfirmField" class="field" hidden><label for="adminVaultConfirm">Confirm passphrase</label><input id="adminVaultConfirm" type="password" maxlength="128" autocomplete="off" spellcheck="false"></div>
+    <div class="ddu-install-buttons"><button id="adminVaultSubmit" type="submit" class="btn btn-primary">Unlock</button><button id="adminVaultCancel" type="button" class="btn btn-outline-secondary">Cancel</button></div>
+    <p class="ddu-install-note">The device passphrase only decrypts local records. Use a private device and follow your university's ID-card handling policy.</p>
+  </form>
+</dialog>
+<script src="install.js" defer></script>
+<script src="admin-vault.js" defer></script>
+<script src="script.js" defer></script>
+<script src="pwa.js" defer></script>
+</body></html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>DDU | Student Result Portal</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#173b62"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<section id="signinShell" class="signin-shell">
+  <aside class="signin-aside">
+    <div class="brand"><span class="brand-mark">DDU</span><div><strong>Dire Dawa University</strong><small>Student Result Portal</small></div></div>
+    <div class="signin-copy"><div class="line"></div><h1>Your academic progress, in one place.</h1><p>Access your assessment results and course learning resources with your verified student account.</p></div>
+    <footer>Dire Dawa University · Academic services</footer>
+  </aside>
+  <main class="signin-main">
+    <section id="loginPanel" class="signin-card">
+      <h2 id="signinTitle">Student sign in</h2><p id="signinDescription" class="muted">Choose your course and enter your credentials.</p>
+      <div id="loginAlert" aria-live="polite"></div>
+      <div id="onlineLoginArea"><form id="loginForm">
+        <div class="field"><label for="course">Course / Section</label><select id="course" required><option value="">Loading courses…</option></select></div>
+        <div class="field"><label for="studentId">Student ID</label><input id="studentId" autocomplete="username" required placeholder="Enter student ID"></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
+        <button id="passwordLogin" class="btn btn-primary wide">Sign in with password</button>
+      </form>
+      <div class="divider">First time or forgot your password?</div>
+      <button id="sendOtp" class="btn btn-outline-primary wide" type="button">Continue with Telegram OTP</button>
+      <p class="inline-help">Your Telegram account must be verified by an administrator before requesting an OTP.</p>
+      <div id="otpArea" class="otp-area d-none">
+        <h3>Verify Telegram OTP</h3><p class="small muted">Enter the six-digit code sent to your verified Telegram account.</p>
+        <form id="otpForm">
+          <div class="field"><label for="otp">6-digit OTP</label><input id="otp" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" required></div>
+          <button id="verifyOtp" class="btn btn-success wide">Verify OTP</button>
+        </form>
+      </div>
+      </div>
+      <section id="offlineLoginCard" class="offline-login-card" aria-label="Offline access">
+        <h3>Offline access</h3>
+        <p id="offlineLoginNote" class="small muted">Enable offline access after signing in online to keep a private copy of your last result on this device.</p>
+        <button id="offlineSignIn" type="button" class="btn btn-outline-primary wide" hidden>Offline sign in</button>
+        <div class="offline-links"><a href="offline.html">Saved course files</a><button id="offlineForgetLogin" type="button" class="link-button" hidden>Delete offline copy</button></div>
+      </section>
+      <div class="ddu-install-actions"><button type="button" data-pwa-install class="btn btn-outline-primary wide" hidden>Install app</button><button type="button" data-pwa-update class="btn btn-outline-primary wide" hidden>Update app</button></div>
+    </section>
+    <section id="passwordSetupPanel" class="signin-card d-none">
+      <h2 id="passwordSetupTitle">Create your password</h2><p id="passwordSetupMessage" class="muted">Create a password to access your academic results.</p>
+      <div id="setupAlert" aria-live="polite"></div>
+      <form id="setupForm">
+        <div class="field"><label for="setupNewPassword">New password</label><input id="setupNewPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"></div>
+        <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></div>
+        <button id="completePasswordSetup" class="btn btn-primary wide">Save password and continue</button>
+      </form>
+      <button id="cancelSetup" class="link-button" type="button">Back to sign in</button>
+    </section>
+  </main>
+</section>
+
+<section id="resultPanel" class="workspace d-none">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">DDU</span><div><strong>Dire Dawa University</strong><small>Student portal</small></div></div>
+    <div class="nav-heading">My studies</div>
+    <nav aria-label="Student portal">
+      <button class="nav-link active" data-page="results" type="button"><span class="nav-icon" aria-hidden="true">▦</span>My results</button>
+      <button class="nav-link" data-page="materials" type="button"><span class="nav-icon" aria-hidden="true">▤</span>Course materials</button>
+      <button class="nav-link" data-page="password" type="button"><span class="nav-icon" aria-hidden="true">⚿</span>Change password</button>
+    </nav>
+    <div class="sidebar-foot">Need help? Contact your instructor or department administrator.</div>
+  </aside>
+  <main class="app-main">
+    <header class="topbar"><span class="topbar-label">Student services</span><div class="topbar-user"><span class="avatar" id="studentAvatar">S</span><div><strong id="studentName"></strong><small id="studentCourse"></small></div><button id="logout" class="btn btn-outline-secondary btn-sm" type="button">Sign out</button></div></header>
+    <div class="content">
+      <div id="portalMsg" aria-live="polite"></div>
+      <div id="offlineStatus" class="alert alert-warning" role="status" hidden></div>
+      <section class="offline-access-card" id="offlineAccessCard">
+        <div><h3>Offline access</h3><p id="offlineControlStatus" class="small muted">Keep the latest result and last viewed page on this device.</p></div>
+        <div class="offline-controls"><button id="offlineEnable" type="button" class="btn btn-outline-primary btn-sm" hidden>Enable offline access</button><button id="offlineResume" type="button" class="btn btn-outline-primary btn-sm" hidden>Unlock offline syncing</button><button id="offlineGoOnline" type="button" class="btn btn-primary btn-sm" hidden>Sign in online</button><a href="offline.html" class="btn btn-outline-secondary btn-sm">Saved course files</a><button id="offlineForgetPortal" type="button" class="btn btn-outline-danger btn-sm" hidden>Delete offline copy</button></div>
+      </section>
+      <section id="resultsPage">
+        <div class="page-head"><div><h1>My results</h1><p>View the latest available assessment records.</p></div><button id="refreshResults" class="btn btn-outline-primary" type="button">Refresh results</button></div>
+        <div class="student-hero"><div><h2 id="welcomeStudent">Welcome</h2><p id="welcomeCourse">Your academic records</p></div><div class="hero-mark">Student account</div></div>
+        <div class="stack">
+          <section class="card"><div class="card-head"><h3>Student profile</h3></div><div id="profile" class="card-body profile-grid"></div></section>
+          <section class="card"><div class="card-head"><div><h3>Assessment results</h3><p>Marks and grades as recorded by your instructor.</p></div><span id="resultUpdated" class="small muted"></span></div><div class="table-scroll"><table class="table assessment-table"><thead><tr><th>Assessment</th><th>Mark / Result</th></tr></thead><tbody id="assessmentRows"></tbody></table></div></section>
+        </div>
+      </section>
+      <section id="materialsPage" class="d-none">
+        <div class="page-head"><div><h1>Course materials</h1><p>Learning resources published for your current course.</p></div><button id="refreshMaterials" class="btn btn-outline-primary" type="button">Refresh</button></div>
+        <div id="materialsMsg" aria-live="polite"></div>
+        <section class="card"><div class="card-head"><h3>Available resources</h3><span id="materialCount" class="small muted"></span></div><div id="studentMaterials" class="card-body materials-grid"><p class="muted">Open this page to load materials.</p></div></section>
+      </section>
+      <section id="passwordPage" class="d-none">
+        <div class="page-head"><div><h1>Change password</h1><p>Keep your student account secure.</p></div></div>
+        <section class="card" style="max-width:560px"><div class="card-head"><h3>Update your password</h3></div><p id="offlinePasswordNotice" class="card-body muted" hidden>Changing your password requires an online sign-in. Your saved copy is read-only.</p><form id="changeForm" class="card-body"><div id="pwAlert" aria-live="polite"></div><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></div><div class="field"><label for="changeConfirm">Confirm new password</label><input id="changeConfirm" type="password" minlength="8" required autocomplete="new-password"></div><button id="changePassword" class="btn btn-primary">Update password</button></form></section>
+      </section>
+    </div>
+    <footer class="footer">Dire Dawa University · Student Result Portal<div class="ddu-install-actions"><button type="button" data-pwa-install class="btn btn-outline-primary wide" hidden>Install app</button><button type="button" data-pwa-update class="btn btn-outline-primary wide" hidden>Update app</button></div></footer>
+  </main>
+</section>
+
+<dialog id="dduInstallDialog" class="ddu-install-dialog" aria-labelledby="dduInstallTitle" aria-describedby="dduInstallDescription">
+  <div class="ddu-install-header">
+    <img src="icons/icon-192.png" alt="" width="64" height="64">
+    <div><h2 id="dduInstallTitle">Install DDU Portal</h2><p>Dire Dawa University</p></div>
+    <button class="ddu-install-close" type="button" data-install-dismiss aria-label="Close installation offer">×</button>
+  </div>
+  <div class="ddu-install-body">
+    <p id="dduInstallDescription">Open student results and course materials from your home screen. Saved materials can be accessed offline.</p>
+    <div class="ddu-install-details" data-install-details hidden><ol data-install-instructions></ol></div>
+    <div class="ddu-install-buttons">
+      <button class="btn btn-primary" type="button" data-install-primary hidden>Install app</button>
+      <button class="btn btn-outline-secondary" type="button" data-install-dismiss autofocus>Continue in browser</button>
+    </div>
+    <p class="ddu-install-note" data-install-note></p>
+  </div>
+</dialog>
+<dialog id="offlineVaultDialog" class="ddu-install-dialog" aria-labelledby="offlineVaultTitle" aria-describedby="offlineVaultDescription">
+  <div class="ddu-install-header"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2 id="offlineVaultTitle">Offline access</h2><p>DDU Portal</p></div><button id="offlineVaultClose" type="button" class="ddu-install-close" aria-label="Close">×</button></div>
+  <form id="offlineVaultForm" class="ddu-install-body">
+    <p id="offlineVaultDescription"></p>
+    <div id="offlineVaultAlert" aria-live="polite"></div>
+    <div class="field"><label for="offlinePassphrase">Offline passphrase</label><input id="offlinePassphrase" type="password" required maxlength="128" autocomplete="off" spellcheck="false"></div>
+    <div id="offlineConfirmField" class="field" hidden><label for="offlinePassphraseConfirm">Confirm passphrase</label><input id="offlinePassphraseConfirm" type="password" maxlength="128" autocomplete="off" spellcheck="false"></div>
+    <div class="ddu-install-buttons"><button id="offlineVaultSubmit" class="btn btn-primary" type="submit">Unlock</button><button id="offlineVaultCancel" type="button" class="btn btn-outline-secondary">Cancel</button></div>
+    <p class="ddu-install-note">This is a device-only copy, not a university login. Keep your passphrase separate from your university password.</p>
+  </form>
+</dialog>
+<script src="install.js" defer></script>
+
+<script src="pwa.js" defer></script><script src="offline-vault.js" defer></script><script src="script.js" defer></script>
+</body></html>
