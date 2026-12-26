@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>DDU | Student Result Portal</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#173b62"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<section id="signinShell" class="signin-shell">
+  <aside class="signin-aside">
+    <div class="brand"><span class="brand-mark">DDU</span><div><strong>Dire Dawa University</strong><small>Student Result Portal</small></div></div>
+    <div class="signin-copy"><div class="line"></div><h1>Your academic progress, in one place.</h1><p>Access your assessment results and course learning resources with your verified student account.</p></div>
+    <footer>Dire Dawa University · Academic services</footer>
+  </aside>
+  <main class="signin-main">
+    <section id="loginPanel" class="signin-card">
+      <h2>Student sign in</h2><p class="muted">Choose your course and enter your credentials.</p>
+      <div id="loginAlert" aria-live="polite"></div>
+      <form id="loginForm">
+        <div class="field"><label for="course">Course / Section</label><select id="course" required><option value="">Loading courses…</option></select></div>
+        <div class="field"><label for="studentId">Student ID</label><input id="studentId" autocomplete="username" required placeholder="Enter student ID"></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
+        <button id="passwordLogin" class="btn btn-primary wide">Sign in with password</button>
+      </form>
+      <div class="divider">First time or forgot your password?</div>
+      <button id="sendOtp" class="btn btn-outline-primary wide" type="button">Continue with Telegram OTP</button>
+      <p class="inline-help">Your Telegram account must be verified by an administrator before requesting an OTP.</p>
+      <div id="otpArea" class="otp-area d-none">
+        <h3>Verify Telegram OTP</h3><p class="small muted">Enter the six-digit code sent to your verified Telegram account.</p>
+        <form id="otpForm">
+          <div class="field"><label for="otp">6-digit OTP</label><input id="otp" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" required></div>
+          <button id="verifyOtp" class="btn btn-success wide">Verify OTP</button>
+        </form>
+      </div>
+    </section>
+    <section id="passwordSetupPanel" class="signin-card d-none">
+      <h2 id="passwordSetupTitle">Create your password</h2><p id="passwordSetupMessage" class="muted">Create a password to access your academic results.</p>
+      <div id="setupAlert" aria-live="polite"></div>
+      <form id="setupForm">
+        <div class="field"><label for="setupNewPassword">New password</label><input id="setupNewPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"></div>
+        <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></div>
+        <button id="completePasswordSetup" class="btn btn-primary wide">Save password and continue</button>
+      </form>
+      <button id="cancelSetup" class="link-button" type="button">Back to sign in</button>
+    </section>
+  </main>
+</section>
+
+<section id="resultPanel" class="workspace d-none">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">DDU</span><div><strong>Dire Dawa University</strong><small>Student portal</small></div></div>
+    <div class="nav-heading">My studies</div>
+    <nav aria-label="Student portal">
+      <button class="nav-link active" data-page="results" type="button"><span class="nav-icon" aria-hidden="true">▦</span>My results</button>
+      <button class="nav-link" data-page="materials" type="button"><span class="nav-icon" aria-hidden="true">▤</span>Course materials</button>
+      <button class="nav-link" data-page="password" type="button"><span class="nav-icon" aria-hidden="true">⚿</span>Change password</button>
+    </nav>
+    <div class="sidebar-foot">Need help? Contact your instructor or department administrator.</div>
+  </aside>
+  <main class="app-main">
+    <header class="topbar"><span class="topbar-label">Student services</span><div class="topbar-user"><span class="avatar" id="studentAvatar">S</span><div><strong id="studentName"></strong><small id="studentCourse"></small></div><button id="logout" class="btn btn-outline-secondary btn-sm" type="button">Sign out</button></div></header>
+    <div class="content">
+      <div id="portalMsg" aria-live="polite"></div>
+      <section id="resultsPage">
+        <div class="page-head"><div><h1>My results</h1><p>View the latest available assessment records.</p></div><button id="refreshResults" class="btn btn-outline-primary" type="button">Refresh results</button></div>
+        <div class="student-hero"><div><h2 id="welcomeStudent">Welcome</h2><p id="welcomeCourse">Your academic records</p></div><div class="hero-mark">Student account</div></div>
+        <div class="stack">
+          <section class="card"><div class="card-head"><h3>Student profile</h3></div><div id="profile" class="card-body profile-grid"></div></section>
+          <section class="card"><div class="card-head"><div><h3>Assessment results</h3><p>Marks and grades as recorded by your instructor.</p></div><span id="resultUpdated" class="small muted"></span></div><div class="table-scroll"><table class="table assessment-table"><thead><tr><th>Assessment</th><th>Mark / Result</th></tr></thead><tbody id="assessmentRows"></tbody></table></div></section>
+        </div>
+      </section>
+      <section id="materialsPage" class="d-none">
+        <div class="page-head"><div><h1>Course materials</h1><p>Learning resources published for your current course.</p></div><button id="refreshMaterials" class="btn btn-outline-primary" type="button">Refresh</button></div>
+        <div id="materialsMsg" aria-live="polite"></div>
+        <section class="card"><div class="card-head"><h3>Available resources</h3><span id="materialCount" class="small muted"></span></div><div id="studentMaterials" class="card-body materials-grid"><p class="muted">Open this page to load materials.</p></div></section>
+      </section>
+      <section id="passwordPage" class="d-none">
+        <div class="page-head"><div><h1>Change password</h1><p>Keep your student account secure.</p></div></div>
+        <section class="card" style="max-width:560px"><div class="card-head"><h3>Update your password</h3></div><form id="changeForm" class="card-body"><div id="pwAlert" aria-live="polite"></div><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></div><div class="field"><label for="changeConfirm">Confirm new password</label><input id="changeConfirm" type="password" minlength="8" required autocomplete="new-password"></div><button id="changePassword" class="btn btn-primary">Update password</button></form></section>
+      </section>
+    </div>
+    <footer class="footer">Dire Dawa University · Student Result Portal</footer>
+  </main>
+</section>
+<button id="pwaInstall" type="button" hidden style="position:fixed;right:16px;bottom:16px;z-index:1000" class="btn btn-primary">Install app</button>
+<script src="pwa.js" defer></script><script src="script.js" defer></script>
+</body></html>

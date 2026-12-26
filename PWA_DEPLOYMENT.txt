@@ -1,0 +1,22 @@
+DDU Student and Admin PWAs — deployment and testing
+
+1. Upload the CONTENTS of the student folder to the same GitHub repository location as your existing student portal. Upload the admin folder to its existing corresponding location as well. Both apps have separate manifest and service worker scopes.
+2. Open the exact student/index.html HTTPS URL. For a GitHub user site, the path will be /Student_Result/student/ if that is how you deploy it; do not use a local file URL.
+3. Open once online. Install using the browser menu or the Install app button (when supported). On iPhone use Safari > Share > Add to Home Screen.
+4. Sign in, open Course materials, choose Save for offline for a file you are authorized to store. The file is stored unencrypted in this browser profile, maximum 10 MiB each. Do not use on shared devices for sensitive files. Remove saved files from the offline page when no longer needed.
+5. Turn off network and reload the portal: the offline page lists saved files. Results, authentication, and API calls are never cached. Previously downloaded files remain in the device downloads folder independently of the app.
+6. Test login, results, materials, logout, offline reload, file opening and removal on a staging deployment before production. Live production backend testing is still required.
+7. For updates change the service worker cache version string and deploy all files together. The app checks for service worker updates on navigation.
+8. A future Cloudflare Worker reverse proxy requires separate testing for manifest scope, service worker origin and backend CORS; this package assumes same-origin static hosting.
+9. The app does not guarantee faster first login or Apps Script response times. Only static resources are cached.
+10. Offline material storage is not account-separated; saved files persist after logout until explicitly removed. Use only on a trusted personal device. The original README is retained as supplied and may not match the latest frontend/backend configuration.
+
+
+ADMIN PWA
+1. Open the deployed admin/index.html URL over HTTPS once online. Install from the browser menu or the Install admin app button when available. On iPhone use Safari > Share > Add to Home Screen.
+2. The admin app is named DDU Admin, distinct from DDU Portal. It caches a fixed list of local static files only. The existing Bootstrap CDN reference is unchanged and is not included in the app cache; the offline page uses the local stylesheet.
+3. When launched or reloaded offline, the admin app shows an offline page. Sign-in, review, ID photos, account changes, and course management require internet. No API responses, credentials, photos, or admin files are saved by the service worker; already visible information may remain in an open tab. Sign out and close the app when using a shared device. Manually downloaded files are separate from the app cache.
+4. Admin requests are not queued for later submission. If a network interruption happens during an upload/review, confirm the actual server status before retrying.
+5. Admin script.js and the Apps Script deployment URL are unchanged. No backend changes are needed for installation.
+6. For future admin releases, bump the version in admin/service-worker.js and deploy all updated files together. The update notification offers a reload; finish active tasks before accepting. You will need to sign in again.
+7. On a staging deployment, test admin login, verification, materials, accounts, logout, install, offline launch and reconnection before production.
