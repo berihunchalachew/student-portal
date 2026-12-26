@@ -1,6 +1,6 @@
 // Verify this URL is the CURRENT production deployment before publishing.
 // For staging, replace it with your separate test deployment's /exec URL.
-const API_URL = "https://script.google.com/macros/s/AKfycbzb9jXloA1kFxAHJHIYbJ-fHt8aMxFmXVTQo9_EsTSgWe42-ydRHQDAVEtRMpRQOPFt2g/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbxQ6C9COi0wrYirMK5WcBoxWcj3SPlfIXKi2gPcMjYGHAyK0WXc1l2FKPVd1CVpAG4sBg/exec";
 const $ = id => document.getElementById(id);
 const categories=["Lecture notes","Slides","Assignment","Lab manual","Reference","Past examination","Other"];
 async function api(action,data={}){
